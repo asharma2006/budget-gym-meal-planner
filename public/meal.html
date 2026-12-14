@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meal Planner - Budget Gym Meal Planner</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3"></script>
     <script src="script.js" defer></script>
 </head>
 <body>
@@ -27,7 +27,7 @@
             <h2>Meal Planner</h2>
             <p>Enter your calorie and protein goals to find meals.</p>
 
-            <form id="mealForm">
+            <form id="mealForm"onsubmit="findMeals(); return false;">
                 <label for="calories">Calorie Goal</label>
                 <input type="number" id="calories" min="1" required>
 
@@ -58,7 +58,7 @@
 
         <section class="content">
             <h2>Saved Meals</h2>
-            <button id="loadSavedMeals">View Saved Meals</button>
+            <button id="loadSavedMeals" onclick="loadSavedMeals()">View Saved Meals</button>
             <div id="savedMeals"></div>
         </section>
     </main>

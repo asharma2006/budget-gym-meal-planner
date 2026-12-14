@@ -87,11 +87,20 @@ app.get('/api/meals', async (req, res) => {
   const calories = req.query.calories;
   const protein = req.query.protein;
 
-  if (!calories || !protein) {
-    console.log('Calories or protein is missing');
+   if (!calories) {
+    console.log('Calories is missing');
     res.statusCode = 400;
     res.json({
-      message: 'Calories and protein are required',
+      message: 'Calories is required',
+    });
+    return;
+  }
+
+  if (!protein) {
+    console.log('Protein is missing');
+    res.statusCode = 400;
+    res.json({
+      message: 'Protein is required',
     });
     return;
   }
@@ -112,7 +121,7 @@ app.get('/api/meals', async (req, res) => {
 
     const spoonacularData = await response.json();
 
-    if (!spoonacularData.results || spoonacularData.results.length === 0) {
+    if (!spoonacularData.results) {
       throw new Error('No meals were found');
     }
 

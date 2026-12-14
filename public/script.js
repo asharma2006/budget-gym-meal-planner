@@ -13,10 +13,7 @@ const swiper = new Swiper(".swiper", {
     }
 });
 
-document.getElementById("mealForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-    findMeals();
-});
+
 
 async function findMeals() {
     const calories = document.getElementById("calories").value;
@@ -26,7 +23,7 @@ async function findMeals() {
     try {
         const response = await fetch(`/api/meals?calories=${calories}&protein=${protein}`);
 
-        if (!response.ok) {
+        if (response.status != 200) {
             throw new Error("Unable to find meals");
         }
 
@@ -43,9 +40,9 @@ function displayMeals(meals) {
     const results = document.getElementById("mealResults");
     results.innerHTML = "";
 
-    meals.forEach(function(meal) {
+    meals.forEach((meal) => {
         const slide = document.createElement("div");
-        slide.className = "swiper-slide meal-card";
+        slide.setAttribute('class', 'swiper-slide meal-card');
 
         const title = document.createElement("h3");
         title.textContent = meal.title;
@@ -69,7 +66,11 @@ function displayMeals(meals) {
             saveMeal(meal);
         };
 
-        slide.append(title, image, nutrition, chartButton, saveButton);
+        slide.appendChild(title);
+        slide.appendChild(image);
+        slide.appendChild(nutrition);
+        slide.appendChild(chartButton);
+        slide.appendChild(saveButton);  
         results.appendChild(slide);
     });
 
@@ -138,7 +139,7 @@ async function loadSavedMeals() {
     try {
         const response = await fetch("/api/saved-meals");
 
-        if (!response.ok) {
+        if (response.status != 200) {
             throw new Error("Unable to load saved meals");
         }
 
@@ -149,7 +150,7 @@ async function loadSavedMeals() {
             savedMeals.textContent = "No saved meals yet.";
         }
 
-        meals.forEach(function(meal) {
+        meals.forEach((meal)=> {
             const item = document.createElement("p");
             item.textContent = `${meal.title} - ${meal.calories} calories, ${meal.protein}g protein`;
             savedMeals.appendChild(item);
@@ -159,4 +160,3 @@ async function loadSavedMeals() {
     }
 }
 
-document.getElementById("loadSavedMeals").addEventListener("click", loadSavedMeals);
