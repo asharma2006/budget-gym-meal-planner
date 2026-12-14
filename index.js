@@ -1,7 +1,6 @@
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
-const { isValidStateAbbreviation } = require('usa-state-validator');
 const dotenv = require('dotenv');
 
 const app = express();
@@ -11,19 +10,18 @@ dotenv.config();
 app.use(bodyParser.json());
 app.use(express.static(__dirname + '/public'));
 
-// Initialize Supabase Client
 const supabaseUrl = process.env.SUPABASE_URL;
 const supabaseKey = process.env.SUPABASE_KEY;
 const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 
 app.get('/', (req, res) => {
-  res.sendFile('public/Customers.html', { root: __dirname });
+  res.sendFile('public/index.html', { root: __dirname });
 });
 
-app.get('/customers', async (req, res) => {
-  console.log('Attempting to get all Customers');
+app.get('/api/saved-meals', async (req, res) => {
+  console.log('Attempting to get all saved meals');
 
-  const { data, error } = await supabase.from('customer').select();
+  const { data, error } = await supabase.from('saved_meals').select();
 
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
@@ -37,30 +35,36 @@ app.get('/customers', async (req, res) => {
   }
 });
 
-app.post('/customer', async (req, res) => {
-  console.log('Attempting to add Customer');
+app.post('/api/saved-meals', async (req, res) => {
+  console.log('Attempting to add saved meal');
   console.log(`Request: ${JSON.stringify(req.body)}`);
 
-  const firstName = req.body.firstName;
-  const lastName = req.body.lastName;
-  const state = req.body.state;
+  const title = req.body.title;
+  const image = req.body.image;
+  const calories = req.body.calories;
+  const protein = req.body.protein;
+  const carbs = req.body.carbs;
+  const fat = req.body.fat;
 
-  if (!isValidStateAbbreviation(state)) {
-    console.log(`State: ${state} is Invalid`);
+  if (!title) {
+    console.log('Meal title is missing');
     res.statusCode = 400;
     res.json({
-      message: `${state} is not a valid 2 Letter Abbreviation for a state`,
+      message: "You're required to have a meal title",
     });
     return;
   }
 
   const { data, error } = await supabase
-    .from('customer')
+    .from('saved_meals')
     .insert([
       {
-        customer_first_name: firstName,
-        customer_last_name: lastName,
-        customer_state: state,
+        title: title,
+        image: image,
+        calories: calories,
+        protein: protein,
+        carbs: carbs,
+        fat: fat,
       },
     ])
     .select();
@@ -69,11 +73,87 @@ app.post('/customer', async (req, res) => {
     console.log(`Error: ${JSON.stringify(error)}`);
     res.statusCode = 500;
     res.json({
-      message: 'An error occurred when attempting to save your data',
+      message: 'An error occurred when attempting to save your meal',
     });
   } else {
-    console.log(`Saved Data: ${JSON.stringify(data)}`);
+    console.log(`Saved meal Data: ${JSON.stringify(data)}`);
     res.json(data);
+  }
+});
+
+app.get('/api/meals', async (req, res) => {
+  console.log('Attempting to search for meals');
+
+  const calories = req.query.calories;
+  const protein = req.query.protein;
+
+  if (!calories || !protein) {
+    console.log('Calories or protein is missing');
+    res.statusCode = 400;
+    res.json({
+      message: 'Calories and protein are required',
+    });
+    return;
+  }
+
+  try {
+    const url = `https://api.spoonacular.com/recipes/complexSearch?minCalories=${Number(calories) - 100}&maxCalories=${Number(calories) + 100}&minProtein=${Number(protein) - 10}&maxProtein=${Number(protein) + 10}&addRecipeNutrition=true&number=3&apiKey=${process.env.SPOONACULAR_KEY}`;
+
+    const response = await fetch(url);
+
+    if (response.status != 200) {
+      console.log(`Spoonacular returned status: ${response.status}`);
+      res.statusCode = 500;
+      res.json({
+        message: 'An error occurred when searching for meals',
+      });
+      return;
+    }
+
+    const spoonacularData = await response.json();
+
+    if (!spoonacularData.results || spoonacularData.results.length === 0) {
+      throw new Error('No meals were found');
+    }
+
+    const meals = [];
+
+    spoonacularData.results.forEach((meal) => {
+      let mealCalories = 0;
+      let mealProtein = 0;
+      let mealCarbs = 0;
+      let mealFat = 0;
+
+      meal.nutrition.nutrients.forEach((nutrient) => {
+        if (nutrient.name === 'Calories') {
+          mealCalories = nutrient.amount;
+        } else if (nutrient.name === 'Protein') {
+          mealProtein = nutrient.amount;
+        } else if (nutrient.name === 'Carbohydrates') {
+          mealCarbs = nutrient.amount;
+        } else if (nutrient.name === 'Fat') {
+          mealFat = nutrient.amount;
+        }
+      });
+
+      meals.push({
+        title: meal.title,
+        image: meal.image,
+        calories: mealCalories,
+        protein: mealProtein,
+        carbs: mealCarbs,
+        fat: mealFat,
+      });
+    });
+
+    res.json(meals);
+
+  } catch (error) {
+    console.log(`Error: ${JSON.stringify(error.message)}`);
+    res.statusCode = 500;
+    res.json({
+      message: 'An error occurred when searching for meals',
+    });
   }
 });
 
