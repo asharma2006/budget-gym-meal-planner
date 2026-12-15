@@ -49,10 +49,26 @@ Once you get to Vercel make sure to go to settings/environment variables  and ad
 Visit all of the navigation pages such as help, about and meal planner.
 Enter calories and protein, move between meals, view nutrition and save meals to see if the website works
 
-Method	Endpoint	What it does	Used by (public/script.js)
-GET	/api/meals	Searches Spoonacular for meals near a calorie and protein goal	findMeals()
-GET	/api/saved-meals	Reads all saved meals from Supabase	loadSavedMeals()
-POST	/api/saved-meals	Saves one meal to Supabase	saveMeal()
+#What each endpoint does
+GET /api/,meals : Searches Spoonacular for meals which are close to calories and protein. findMeals() uses it
+
+Get /api/saved_meals : reads all saved meals from supabase loadSavedMeals() uses it
+
+POST /api/saved_meals saves a meal to supabase saveMeal() uses it
+
+##Known Bugs
+The same shared list. As of right now one bug seen from usability testing includes the fact
+that all of the meals are saved in the same list. Whenever anyone likes a meal it is saved in one big community list.
+
+Saved meals can also not be deleted it requires the editor or creator to go to supabase to manually remove it themselves.
+
+When searching you get maximum 3 meals which less than what most users want. It is very limited and nutrition values are not whole they are numbers like 530.95 instead of whole numbers which confuses some people
+
+All testing is manual nothing is automated.
+
+##Future Development
+
+
 
 
 
