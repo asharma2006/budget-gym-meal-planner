@@ -68,9 +68,13 @@ All testing is manual nothing is automated.
 
 ## Future Development
 • add a way for users to get a personalized saved list instead of sharing one big one
+
 • Provide more than just 3 food options every time
+
 • Provide recipes on how to make the food
+
 • Add features to delete certain items from saved meals
+
 • add allergy filters to allow those with allergies to have easier navigation and a more personalized experience
 
 
