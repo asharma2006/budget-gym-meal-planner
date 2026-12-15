@@ -16,14 +16,14 @@ Our website helps college students find meals based on their calorie and protein
 This manual is for future developers who wish to take access of Budget Gym Meal Planner once we are 
 finished. This Manual will show you how our system is designed to help understand how it works.
 
-##System Overview
+## System Overview
 Frontend: such as HTML, CSS, JavaScript live in the public/ folder.
 Backend: such as Node.js live in index.js
 Database: Supabase, table is saved_meals and found on supabase website
 API: Spoonacular Food API
 Hosting: Vercel and in our project all the info is in Vercel.json
 
-##Installing the application and dependencies
+## Installing the application and dependencies
 Needed: Node.js, Supabase account, Spoomacular account, Github and Vercel account
 
 Step 1: Clone the repository and open the folder
