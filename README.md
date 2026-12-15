@@ -40,10 +40,10 @@ ALTER TABLE public.saved_meals DISABLE ROW LEVEL SECURITY;
 Step 5: create a file called .env and include SUPABASE_URL, SUPABASE_KEY, and SPOONACULAR_KEY
 
 ## Run the application on a server
-to access the server open http://localhost:3000
+to access the server open http://localhost:3000 when not using Vercel
 
 Push all changes to GitHub as it connects with the actual host Vercel at the end
-Once you get to Vercel make sure to go to settings/environment variables  and add everything from .env so you can see your site.
+Once you get to Vercel make sure to go to settings/environment variables  and add everything from .env so you can see your site. Also update and make sure everything is correct in vercel.json as it tells vercel what to do with the code. After any change on vercel, redeploy so changes can be seen.
 
 ## Run the tests
 Visit all of the navigation pages such as help, about and meal planner.
