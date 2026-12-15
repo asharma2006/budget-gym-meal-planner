@@ -56,7 +56,7 @@ Get /api/saved_meals : reads all saved meals from supabase loadSavedMeals() uses
 
 POST /api/saved_meals saves a meal to supabase saveMeal() uses it
 
-##Known Bugs
+## Known Bugs
 The same shared list. As of right now one bug seen from usability testing includes the fact
 that all of the meals are saved in the same list. Whenever anyone likes a meal it is saved in one big community list.
 
